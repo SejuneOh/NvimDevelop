@@ -82,10 +82,13 @@ terminal matches the Neovim colorscheme.
 
 - Background `#242628` (the palette's `bg_d`). Neovim overrides its own `bg0`
   to the same value, so there is no seam between the shell and the editor.
-- Foreground `#b1b4b9` (the palette's `fg`).
+- Foreground `#d0d3d8`, brighter than the palette's `fg` (`#b1b4b9`) for more
+  contrast. Neovim overrides its `fg` to the same value.
 - The 16 ANSI colors follow onedark.nvim's own terminal mapping
   (`lua/onedark/terminal.lua`), which reuses the normal colors for the bright
-  variants.
+  variants. White uses the brighter foreground, and bright black uses
+  `#8c8f94` (Neovim's overridden `grey`, used for comments) instead of
+  `#646568`, so dim shell text stays readable.
 - Fully opaque (`opacity = 1.0`, no blur).
 
 ### Font
