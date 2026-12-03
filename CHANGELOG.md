@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0](https://github.com/SejuneOh/NvimDevelop/compare/v0.3.0...v0.4.0) (2026-12-03)
+
+
+### Features
+
+* **nvim:** claudecode.nvim으로 Claude Code CLI를 Neovim에 IDE처럼 연결 ([58c541a](https://github.com/SejuneOh/NvimDevelop/commit/58c541aef5d24cf64975258a7e74f275c7de57eb))
+* **nvim:** claudecode.nvim으로 Claude Code CLI를 Neovim에 IDE처럼 연결 ([7c77fd4](https://github.com/SejuneOh/NvimDevelop/commit/7c77fd4b35c8e03f3951e11db58f60048b16a120))
+* **nvim:** Neovim 0.12 기본 실행 취소 기록과 파일 비교 기능을 켬 ([cd69025](https://github.com/SejuneOh/NvimDevelop/commit/cd69025bd4ba60bfe7a025daa631a8702d44765b))
+* **nvim:** 화면 가독성 개선과 내장 실행 취소 기록·파일 비교 켜기 ([21ad97e](https://github.com/SejuneOh/NvimDevelop/commit/21ad97ec4fb38c4bb651a33eeab63bba68341c88))
+
+
+### Bug Fixes
+
+* **nvim:** 자동완성 메뉴를 Tab과 화살표로도 선택 ([83fb31e](https://github.com/SejuneOh/NvimDevelop/commit/83fb31e9ca67c303c18d259e1b310f53853b166f))
+
 ## [0.3.0](https://github.com/SejuneOh/NvimDevelop/compare/v0.2.0...v0.3.0) (2026-11-20)
 
 
