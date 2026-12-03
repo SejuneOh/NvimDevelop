@@ -34,11 +34,11 @@ history = 10000
 
 # OneDark Warm theme (navarasu/onedark.nvim, lighter gray background, text contrast raised)
 [colors.primary]
-background = "#313235"
+background = "#2f3033"
 foreground = "#d0d3d8"
 
 [colors.cursor]
-text = "#313235"
+text = "#2f3033"
 cursor = "#d0d3d8"
 
 [colors.normal]
@@ -63,4 +63,4 @@ white   = "#d0d3d8"
 
 [colors.selection]
 text = "CellForeground"
-background = "#45474c"
+background = "#43454a"
