@@ -32,13 +32,13 @@ italic = { family = "D2CodingLigature Nerd Font Mono", style = "Regular" }
 [scrolling]
 history = 10000
 
-# OneDark Warm theme (navarasu/onedark.nvim, darker background, text contrast raised)
+# OneDark Warm theme (navarasu/onedark.nvim, lighter gray background, text contrast raised)
 [colors.primary]
-background = "#1b1c1e"
+background = "#313235"
 foreground = "#d0d3d8"
 
 [colors.cursor]
-text = "#1b1c1e"
+text = "#313235"
 cursor = "#d0d3d8"
 
 [colors.normal]
@@ -52,7 +52,7 @@ cyan    = "#5fafb9"
 white   = "#d0d3d8"
 
 [colors.bright]
-black   = "#8c8f94"
+black   = "#9ea1a6"
 red     = "#e16d77"
 green   = "#99bc80"
 yellow  = "#dfbe81"
@@ -63,4 +63,4 @@ white   = "#d0d3d8"
 
 [colors.selection]
 text = "CellForeground"
-background = "#3e4045"
+background = "#45474c"

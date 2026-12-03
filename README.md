@@ -247,7 +247,7 @@ See [`alacritty/README.md`](./alacritty/README.md) for the full breakdown.
   10k scrollback.
 
 Both configs use the same OneDark Warm palette as the Neovim colorscheme, so
-the shell and the editor share one background (`#1b1c1e`).
+the shell and the editor share one background (`#313235`).
 
 Alacritty has no built-in tabs/splits — pair it with **zellij** or **tmux** if
 you want those.
@@ -269,7 +269,7 @@ live in `nvim/lsp/`.
 ### Plugins by category
 
 **UI & navigation**
-- `onedark.nvim` — color scheme (`warm` style, background darkened to `#1b1c1e`)
+- `onedark.nvim` — color scheme (`warm` style, background lightened to a gray `#313235`)
 - `nvim-tree.lua` — file explorer
 - `telescope.nvim` + `telescope-fzf-native` — fuzzy finder
 - `which-key.nvim` — keybinding discovery popup

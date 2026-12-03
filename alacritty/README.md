@@ -80,16 +80,18 @@ OneDark Warm, taken from the `warm` palette of
 [`navarasu/onedark.nvim`](https://github.com/navarasu/onedark.nvim) so the
 terminal matches the Neovim colorscheme.
 
-- Background `#1b1c1e`, darker than the palette's `bg_d` (`#242628`) so it
-  reads closer to black. Neovim overrides its own `bg0` and `bg_d` to the same
-  value, so there is no seam between the shell and the editor.
+- Background `#313235`, one step lighter than the palette's `bg0`
+  (`#2c2d30`) so it reads as gray rather than black. Neovim raises every
+  background level (`bg_d`, `bg0`-`bg3`) by the same step and uses this value
+  for `bg0`, so there is no seam between the shell and the editor.
 - Foreground `#d0d3d8`, brighter than the palette's `fg` (`#b1b4b9`) for more
   contrast. Neovim overrides its `fg` to the same value.
 - The 16 ANSI colors follow onedark.nvim's own terminal mapping
   (`lua/onedark/terminal.lua`), which reuses the normal colors for the bright
   variants. White uses the brighter foreground, and bright black uses
-  `#8c8f94` (Neovim's overridden `grey`, used for comments) instead of
-  `#646568`, so dim shell text stays readable.
+  `#9ea1a6` (Neovim's overridden `grey`, used for comments) instead of
+  `#646568`, so dim shell text stays readable. The selection uses the raised
+  `bg3` (`#45474c`), the same color as Neovim's visual selection.
 - Fully opaque (`opacity = 1.0`, no blur).
 
 ### Font
