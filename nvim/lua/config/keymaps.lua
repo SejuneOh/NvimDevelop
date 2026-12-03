@@ -144,3 +144,34 @@ keymap.set("n", "<leader>pk", function()
   vim.fn.system({ "pkill", "-f", "http.server " .. preview_port })
   vim.notify(("미리보기 서버 종료 (포트 %d)"):format(preview_port))
 end, { desc = "미리보기 서버 종료" })
+
+-- Neovim 0.12 에 들어 있지만 꺼져 있는 플러그인: 실행 취소 기록(:Undotree), 파일·폴더 비교(:DiffTool)
+vim.cmd.packadd("nvim.undotree")
+vim.cmd.packadd("nvim.difftool")
+
+keymap.set("n", "<leader>uu", "<cmd>Undotree<CR>", { desc = "실행 취소 기록 열기/닫기" })
+
+-- 지금 파일을 입력한 파일과 나란히 비교한다. 파일이 아닌 버퍼면 왼쪽 경로도 입력받는다.
+keymap.set("n", "<leader>cd", function()
+  local current = vim.fn.expand("%:p")
+  local stat = current ~= "" and vim.uv.fs_stat(current) or nil
+  local function compare(left)
+    vim.ui.input(
+      { prompt = "비교할 파일: ", default = vim.fn.fnamemodify(left, ":h") .. "/", completion = "file" },
+      function(right)
+        if right and right ~= "" then
+          vim.cmd.DiffTool({ args = { left, vim.fn.fnamemodify(right, ":p") } })
+        end
+      end
+    )
+  end
+  if stat and stat.type == "file" then
+    compare(current)
+  else
+    vim.ui.input({ prompt = "왼쪽 파일: ", default = vim.fn.getcwd() .. "/", completion = "file" }, function(left)
+      if left and left ~= "" then
+        compare(vim.fn.fnamemodify(left, ":p"))
+      end
+    end)
+  end
+end, { desc = "지금 파일을 다른 파일과 비교" })
