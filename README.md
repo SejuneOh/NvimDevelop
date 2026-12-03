@@ -482,6 +482,8 @@ config that mirrors `~/.claude/`. Install via [Path 1](#path-1--native-installer
 | `ds"` | Delete surrounding `"` |
 | `gs` + motion | Substitute with register (e.g. `gsiw` to swap a word) |
 | `]t` / `[t` | Next / previous TODO comment |
+| `\uu` | Toggle undo history tree (built-in `:Undotree`) |
+| `\cd` | Diff current file against another file (built-in `:DiffTool`) |
 
 ---
 
