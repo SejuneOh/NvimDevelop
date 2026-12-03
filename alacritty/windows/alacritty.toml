@@ -54,13 +54,13 @@ hide_when_typing = true
 save_to_clipboard = true
 semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
 
-# OneDark Warm theme (navarasu/onedark.nvim, background: bg_d, text contrast raised)
+# OneDark Warm theme (navarasu/onedark.nvim, darker background, text contrast raised)
 [colors.primary]
-background = "#242628"
+background = "#1b1c1e"
 foreground = "#d0d3d8"
 
 [colors.cursor]
-text = "#242628"
+text = "#1b1c1e"
 cursor = "#d0d3d8"
 
 [colors.normal]
