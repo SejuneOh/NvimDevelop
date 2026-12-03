@@ -18,13 +18,16 @@ return {
       preset = "none",
       ["<C-k>"] = { "select_prev", "fallback" }, -- 이전 항목
       ["<C-j>"] = { "select_next", "fallback" }, -- 다음 항목
+      ["<Up>"] = { "select_prev", "fallback" },
+      ["<Down>"] = { "select_next", "fallback" },
       ["<C-b>"] = { "scroll_documentation_up", "fallback" }, -- 문서 스크롤 위
       ["<C-f>"] = { "scroll_documentation_down", "fallback" }, -- 문서 스크롤 아래
       ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" }, -- 수동으로 팝업 열기
       ["<C-e>"] = { "hide", "fallback" }, -- 팝업 닫기
       ["<CR>"] = { "accept", "fallback" }, -- 고른 항목이 있을 때만 확정
-      ["<Tab>"] = { "snippet_forward", "fallback" },
-      ["<S-Tab>"] = { "snippet_backward", "fallback" },
+      -- 메뉴가 열려 있으면 항목 선택이 스니펫 칸 이동보다 먼저다
+      ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+      ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
     },
     completion = {
       -- 첫 항목을 미리 고르지 않아야 <CR> 이 줄바꿈으로 동작한다
