@@ -1,3 +1,106 @@
+-- 문법 색 배치를 Monokai 에 가깝게 바꾼다: 키워드 빨강, 함수 초록, 문자열 노랑,
+-- 숫자·상수 보라, 타입 청록 기울임, 매개변수 주황 기울임. 색 자체는 아래 팔레트 그대로 쓴다
+local function syntax_highlights()
+  local keyword = { fg = "$red" }
+  local func = { fg = "$green" }
+  local builtin = { fg = "$cyan" }
+  local param = { fg = "$orange", fmt = "italic" }
+  local plain = { fg = "$fg" }
+  local str = { fg = "$yellow" }
+  local const = { fg = "$purple" }
+  local type = { fg = "$cyan", fmt = "italic" }
+
+  local map = {
+    [keyword] = {
+      "Statement",
+      "Conditional",
+      "Repeat",
+      "Keyword",
+      "Exception",
+      "Include",
+      "PreProc",
+      "@keyword",
+      "@keyword.conditional",
+      "@keyword.conditional.ternary",
+      "@keyword.coroutine",
+      "@keyword.directive",
+      "@keyword.directive.define",
+      "@keyword.exception",
+      "@keyword.function",
+      "@keyword.import",
+      "@keyword.modifier",
+      "@keyword.operator",
+      "@keyword.repeat",
+      "@keyword.return",
+      "@keyword.type",
+      "@tag",
+      "@tag.builtin",
+      "@tag.delimiter",
+      "@lsp.type.keyword",
+    },
+    [func] = {
+      "Function",
+      "@function",
+      "@function.call",
+      "@function.method",
+      "@function.method.call",
+      "@tag.attribute",
+      "@lsp.type.function",
+      "@lsp.type.method",
+      "@lsp.typemod.function.defaultLibrary",
+      "@lsp.typemod.method.defaultLibrary",
+    },
+    [builtin] = { "@function.builtin", "@function.macro", "@constructor", "@lsp.type.macro" },
+    [param] = { "@variable.parameter", "@variable.builtin", "@lsp.type.parameter" },
+    [plain] = { "@property", "@variable.member", "@module", "@lsp.type.property", "@lsp.type.namespace" },
+    [str] = { "String", "@string", "@string.documentation", "@string.special.path" },
+    [const] = {
+      "Number",
+      "Float",
+      "Boolean",
+      "Constant",
+      "Character",
+      "@number",
+      "@number.float",
+      "@boolean",
+      "@character",
+      "@string.escape",
+      "@string.special.symbol",
+      "@constant",
+      "@constant.builtin",
+      "@constant.macro",
+      "@lsp.type.number",
+      "@lsp.type.enumMember",
+      "@lsp.typemod.variable.static",
+    },
+    [type] = {
+      "Type",
+      "@type",
+      "@type.builtin",
+      "@type.definition",
+      "@module.builtin",
+      "@lsp.type.class",
+      "@lsp.type.enum",
+      "@lsp.type.interface",
+      "@lsp.type.struct",
+      "@lsp.type.type",
+      "@lsp.type.typeParameter",
+      "@lsp.type.builtinType",
+    },
+  }
+
+  local highlights = {
+    -- 짝 괄호는 선택 영역과 같은 배경이라 구분이 안 된다. 배경 대신 굵은 밑줄로 표시한다
+    MatchParen = { fg = "$yellow", bg = "NONE", fmt = "bold,underline" },
+  }
+  for style, groups in pairs(map) do
+    for _, group in ipairs(groups) do
+      highlights[group] = style
+    end
+  end
+  return highlights
+end
+
 return {
   "navarasu/onedark.nvim",
   lazy = false,
@@ -25,6 +128,7 @@ return {
         diff_change = "#2a4258", -- 바뀐 줄 (원래 #203444)
         diff_text = "#375a77", -- 바뀐 줄 안의 바뀐 글자 (원래 #32526c)
       },
+      highlights = syntax_highlights(),
     })
     require("onedark").load()
   end,
